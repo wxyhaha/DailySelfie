@@ -26,7 +26,7 @@ def scan_images(directory: Path, recursive: bool = True) -> list[Path]:
     images = []
     pattern = "**/*" if recursive else "*"
 
-    for path in directory.glob(pattern):
+    for path in directory.rglob("*") if recursive else directory.glob("*"):
         if path.is_file() and path.suffix.lower() in IMAGE_EXTENSIONS:
             images.append(path)
 
