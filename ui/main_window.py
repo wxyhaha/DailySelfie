@@ -17,6 +17,7 @@ from PySide6.QtWidgets import (
     QGroupBox,
     QComboBox,
 )
+from PySide6.QtGui import QCursor
 
 from core.config import Config
 from core.workflow import Workflow, ProgressInfo, WorkflowStage
@@ -62,6 +63,20 @@ class MainWindow(QMainWindow):
         self._init_ui()
         self._load_default_config()
 
+    @staticmethod
+    def _make_info_button(tooltip: str) -> QPushButton:
+        """创建带提示信息的 (?) 按钮"""
+        btn = QPushButton("?")
+        btn.setFixedSize(20, 20)
+        btn.setToolTip(tooltip)
+        btn.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
+        btn.setStyleSheet(
+            "QPushButton { border: 1px solid #999; border-radius: 10px; "
+            "background: #eee; color: #555; font-size: 11px; font-weight: bold; }"
+            "QPushButton:hover { background: #ddd; }"
+        )
+        return btn
+
     def _init_ui(self):
         """初始化界面"""
         self.setWindowTitle("DailySelfie - 成长视频制作工具")
@@ -79,8 +94,8 @@ class MainWindow(QMainWindow):
         dir_layout = QHBoxLayout()
         self.dir_label = QLabel("未选择目录")
         self.dir_label.setWordWrap(True)
-        self.dir_label.setToolTip("包含照片的文件夹路径，支持子目录递归扫描")
         dir_layout.addWidget(self.dir_label, stretch=1)
+        dir_layout.addWidget(self._make_info_button("包含照片的文件夹路径，支持子目录递归扫描"))
 
         self.btn_select_dir = QPushButton("选择目录")
         self.btn_select_dir.clicked.connect(self._select_directory)
@@ -95,47 +110,40 @@ class MainWindow(QMainWindow):
 
         # 分辨率
         res_layout = QHBoxLayout()
-        lbl_res = QLabel("分辨率:")
-        lbl_res.setToolTip("输出视频的分辨率（宽×高），非正方形照片会以黑边填充")
-        res_layout.addWidget(lbl_res)
+        res_layout.addWidget(QLabel("分辨率:"))
         self.spin_width = QSpinBox()
         self.spin_width.setRange(128, 1920)
         self.spin_width.setValue(1080)
         self.spin_width.setSingleStep(64)
-        self.spin_width.setToolTip("输出宽度（像素）")
         res_layout.addWidget(self.spin_width)
         res_layout.addWidget(QLabel("×"))
         self.spin_height = QSpinBox()
         self.spin_height.setRange(128, 1920)
         self.spin_height.setValue(1080)
         self.spin_height.setSingleStep(64)
-        self.spin_height.setToolTip("输出高度（像素）")
         res_layout.addWidget(self.spin_height)
+        res_layout.addWidget(self._make_info_button("输出视频的分辨率（宽×高），非正方形照片会以黑边填充"))
         output_layout.addLayout(res_layout)
 
         # FPS
         fps_layout = QHBoxLayout()
-        lbl_fps = QLabel("帧率:")
-        lbl_fps.setToolTip("视频播放速度，30fps 约为每张照片 0.033 秒")
-        fps_layout.addWidget(lbl_fps)
+        fps_layout.addWidget(QLabel("帧率:"))
         self.spin_fps = QSpinBox()
         self.spin_fps.setRange(1, 60)
         self.spin_fps.setValue(30)
-        self.spin_fps.setToolTip("每秒显示的照片数量")
         fps_layout.addWidget(self.spin_fps)
         fps_layout.addWidget(QLabel("fps"))
+        fps_layout.addWidget(self._make_info_button("视频播放速度，30fps 约为每张照片 0.033 秒"))
         fps_layout.addStretch()
         output_layout.addLayout(fps_layout)
 
         # 编码器
         codec_layout = QHBoxLayout()
-        lbl_codec = QLabel("编码器:")
-        lbl_codec.setToolTip("视频压缩格式，mp4v 兼容性最好")
-        codec_layout.addWidget(lbl_codec)
+        codec_layout.addWidget(QLabel("编码器:"))
         self.combo_codec = QComboBox()
         self.combo_codec.addItems(["mp4v", "avc1", "H264"])
-        self.combo_codec.setToolTip("mp4v=最兼容，avc1/H264=更小体积但需要解码支持")
         codec_layout.addWidget(self.combo_codec)
+        codec_layout.addWidget(self._make_info_button("mp4v 兼容性最好；avc1/H264 体积更小但需解码支持"))
         codec_layout.addStretch()
         output_layout.addLayout(codec_layout)
 
@@ -147,23 +155,24 @@ class MainWindow(QMainWindow):
 
         # 置信度
         conf_layout = QHBoxLayout()
-        lbl_conf = QLabel("最小置信度:")
-        lbl_conf.setToolTip("过滤低质量的人脸检测，值越高越严格")
-        conf_layout.addWidget(lbl_conf)
+        conf_layout.addWidget(QLabel("最小置信度:"))
         self.spin_confidence = QDoubleSpinBox()
         self.spin_confidence.setRange(0.1, 1.0)
         self.spin_confidence.setValue(0.5)
         self.spin_confidence.setSingleStep(0.05)
-        self.spin_confidence.setToolTip("低于此值的人脸检测将被跳过，0.5 适合大多数照片")
         conf_layout.addWidget(self.spin_confidence)
+        conf_layout.addWidget(self._make_info_button("过滤低质量检测，值越高越严格，0.5 适合大多数照片"))
         conf_layout.addStretch()
         detect_layout.addLayout(conf_layout)
 
         # 跳过失败
+        skip_layout = QHBoxLayout()
         self.check_skip_failed = QCheckBox("跳过检测失败的帧")
         self.check_skip_failed.setChecked(True)
-        self.check_skip_failed.setToolTip("未检测到人脸的照片将被跳过，不会出现在视频中")
-        detect_layout.addWidget(self.check_skip_failed)
+        skip_layout.addWidget(self.check_skip_failed)
+        skip_layout.addWidget(self._make_info_button("未检测到人脸的照片将被跳过，不会出现在视频中"))
+        skip_layout.addStretch()
+        detect_layout.addLayout(skip_layout)
 
         layout.addWidget(detect_group)
 
