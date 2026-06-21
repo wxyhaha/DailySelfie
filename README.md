@@ -4,12 +4,11 @@
 
 ## 功能
 
-- 批量导入照片目录
+- 批量导入照片目录（支持递归子目录）
 - 自动按拍摄时间排序
-- InsightFace 人脸检测（106 关键点）
-- 基于关键点的图像对齐
-- 统一裁剪输出
-- 生成 MP4 视频
+- InsightFace 人脸检测（5 关键点）
+- 基于关键点的图像对齐，保留原始背景
+- 生成 MP4 视频（默认 1080×1080）
 
 ## 安装
 
@@ -41,14 +40,13 @@ pyinstaller dailyselfie.spec
 ## 技术栈
 
 - **GUI**: PySide6
-- **人脸检测**: InsightFace (106 关键点)
+- **人脸检测**: InsightFace (5 关键点)
 - **图像处理**: OpenCV
 - **打包**: PyInstaller / Nuitka
 
 ## 目录结构
 
 ```
-dailyselfie/
 ├── main.py              # 程序入口
 ├── ui/                  # GUI 模块
 │   └── main_window.py   # 主窗口
@@ -59,7 +57,6 @@ dailyselfie/
 │   ├── exif_parser.py   # EXIF 解析
 │   ├── face_detector.py # 人脸检测
 │   ├── image_aligner.py # 图像对齐
-│   ├── image_cropper.py # 图像裁剪
 │   └── video_encoder.py # 视频编码
 └── utils/               # 工具函数
     ├── logger.py        # 日志配置
@@ -68,12 +65,11 @@ dailyselfie/
 
 ## MVP 功能
 
-- [x] 目录导入 + 文件扫描
+- [x] 目录导入 + 递归扫描子目录
 - [x] EXIF 时间解析 + 排序
-- [x] InsightFace 人脸检测
-- [x] 基于关键点的图像对齐
-- [x] 固定尺寸面部裁剪
-- [x] MP4 视频输出
+- [x] InsightFace 人脸检测（5 关键点）
+- [x] 基于关键点的图像对齐，保留原始背景
+- [x] MP4 视频输出（1080×1080）
 - [x] PySide6 进度界面
 
 ## 后续计划
@@ -84,3 +80,4 @@ dailyselfie/
 - 过渡动画（淡入淡出）
 - 音频叠加
 - HEIC 格式支持
+- 手动调整对齐点
