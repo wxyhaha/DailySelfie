@@ -30,11 +30,11 @@ python main.py
 ## 打包
 
 ```bash
-# 安装 PyInstaller
-pip install pyinstaller
+# 安装依赖
+pip install nuitka
 
-# 打包
-pyinstaller dailyselfie.spec
+# 运行打包脚本（Windows）
+build_nuitka.bat
 ```
 
 ## 技术栈
