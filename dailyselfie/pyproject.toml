@@ -1,0 +1,23 @@
+[project]
+name = "dailyselfie"
+version = "0.1.0"
+description = "Daily Selfie Timelapse Video Generator"
+requires-python = ">=3.10"
+dependencies = [
+    "PySide6>=6.5",
+    "opencv-python>=4.8",
+    "insightface>=0.7",
+    "onnxruntime>=1.15",
+    "Pillow>=10.0",
+    "exifread>=3.0",
+    "numpy>=1.24",
+    "loguru>=0.7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-qt>=4.2",
+    "ruff>=0.1",
+    "pyinstaller>=6.0",
+]

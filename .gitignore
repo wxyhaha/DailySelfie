@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Project data
+test_output/
+*.mp4
+
+# OS
+Thumbs.db
+.DS_Store
+Desktop.ini
+
+# Logs
+logs/
+*.log
+
+# InsightFace models (auto-downloaded)
+# .insightface/
+
+# PyInstaller
+*.spec.bak
