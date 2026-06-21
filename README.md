@@ -31,10 +31,14 @@ python main.py
 
 ```bash
 # 安装依赖
-pip install nuitka
+pip install pyinstaller
 
-# 运行打包脚本（Windows）
-build_nuitka.bat
+# 打包
+pyinstaller --noconsole --onefile --name DailySelfie --hidden-import insightface --hidden-import onnxruntime --hidden-import cv2 --hidden-import numpy --hidden-import PySide6 main.py
+
+# 复制 InsightFace 模型
+mkdir -p dist/.insightface/models
+cp -r ~/.insightface/models/* dist/.insightface/models/
 ```
 
 ## 技术栈
