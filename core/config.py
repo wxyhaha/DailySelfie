@@ -14,8 +14,8 @@ class Config:
 
     # 输出
     output_path: Path | None = None
-    output_width: int = 512
-    output_height: int = 512
+    output_width: int = 1080
+    output_height: int = 1080
     fps: int = 30
     codec: str = "mp4v"
 
