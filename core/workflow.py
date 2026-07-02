@@ -160,7 +160,9 @@ class Workflow:
                 results.append(detection)
 
             except Exception as e:
+                import traceback
                 logger.warning(f"人脸检测失败 {photo.path}: {e}")
+                logger.warning(traceback.format_exc())
                 results.append(None)
 
             notify(ProgressInfo(WorkflowStage.DETECTING_FACES, i + 1, total,

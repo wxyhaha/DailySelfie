@@ -45,12 +45,6 @@ class InsightFaceDetector:
     def detect(self, image: np.ndarray) -> list[FaceDetection]:
         """
         检测图像中的人脸
-
-        Args:
-            image: BGR 格式图像
-
-        Returns:
-            检测结果列表
         """
         self._init_model()
 
@@ -58,17 +52,20 @@ class InsightFaceDetector:
         results = []
 
         for face in faces:
-            # 提取 106 关键点（InsightFace 支持）
+            # InsightFace 有时代回 None 的 kps
+            kps = getattr(face, "kps", None)
+            if kps is None:
+                continue
+
             landmark_2d = getattr(face, "landmark_2d_106", None)
             if landmark_2d is None:
-                # 回退到 5 关键点
-                landmark_2d = face.kps
+                landmark_2d = kps
 
             results.append(FaceDetection(
                 bbox=face.bbox,
-                keypoints=face.kps,
+                keypoints=kps,
                 landmark_2d_106=landmark_2d,
-                confidence=face.det_score,
+                confidence=float(getattr(face, "det_score", 0.5)),
             ))
 
         return results
