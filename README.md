@@ -31,15 +31,14 @@ python main.py
 
 ```bash
 # 安装依赖
+pip install -r requirements.txt
 pip install pyinstaller
 
-# 打包
-pyinstaller --noconsole --onefile --name DailySelfie --hidden-import insightface --hidden-import onnxruntime --hidden-import cv2 --hidden-import numpy --hidden-import PySide6 main.py
-
-# 复制 InsightFace 模型
-mkdir -p dist/.insightface/models
-cp -r ~/.insightface/models/* dist/.insightface/models/
+# 一键打包
+python build.py
 ```
+
+打包输出在 `dist/DailySelfie/`，双击 `DailySelfie.exe` 即可使用。
 
 ## 技术栈
 
